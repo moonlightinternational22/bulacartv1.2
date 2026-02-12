@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="Light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BulaCart | Heritage & Delicacies of Bulacan</title>
+    <style>
+        :root {
+            /* Light Theme Defaults */
+            --sage-primary: #8A9A5B;
+            --sage-dark: #4F5D2F;
+            --sage-light: #E5EAD3;
+            --sage-deep: #3A441F;
+            --cream: #FAF9F6;
+            --text-main: #2D3319;
+            --white: #ffffff;
+            --black-footer: #12140E;
+            --ai-glow: rgba(138, 154, 91, 0.4);
+            --transition: all 0.3s ease;
+            --card-bg: #ffffff;
+            --input-bg: #FAF9F6;
+            --border-color: #E5EAD3;
+            --modal-bg: #ffffff;
+            --shadow-color: rgba(79, 93, 47, 0.08);
+            --danger: #e74c3c;
+        }
+
+        /* Dark Theme Overrides */
+        [data-theme="dark"] {
+            --sage-primary: #8A9A5B;
+            --sage-dark: #6b7c45;
+            --sage-light: #2a3022;
+            --sage-deep: #E5EAD3;
+            --cream: #121212;
+            --text-main: #e0e0e0;
+            --white: #1e1e1e;
+            --black-footer: #0a0a0a;
+            --ai-glow: rgba(138, 154, 91, 0.2);
+            --card-bg: #1e1e1e;
+            --input-bg: #2d2d2d;
+            --border-color: #333333;
+            --modal-bg: #1e1e1e;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: var(--cream);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- PAGE TRANSITION ANIMATION --- */
+        .page-animate {
+            animation: fadeUpEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeUpEnter {
+            from { opacity: 0; transform: translateY(30px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-bar input {
+            padding: 12px 25px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            width: 320px;
+            outline: none;
+            transition: 0.3s ease;
+            background: var(--input-bg);
+            color: var(--text-main);
+        }
+
+        .search-bar input:focus {
+            border-color: var(--sage-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover { color: var(--sage-primary); }
+
+        /* --- LANGUAGE SELECTOR --- */
+        .lang-select-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .lang-select {
+            appearance: none;
+            background-color: var(--sage-light);
+            color: var(--sage-dark);
+            border: 2px solid var(--sage-primary);
+            padding: 8px 35px 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%234F5D2F%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            background-size: 10px auto;
+        }
+
+        .lang-select:hover {
+            background-color: var(--sage-primary);
+            color: var(--white);
+        }
+        
+        [data-theme="dark"] .lang-select {
+            color: var(--text-main);
+        }
+
+        /* --- THEME TOGGLE BTN --- */
+        .theme-toggle-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            padding: 5px;
+            border-radius: 50%;
+        }
+        .theme-toggle-btn:hover {
+            background-color: var(--sage-light);
+            transform: rotate(15deg);
+        }
+
+        /* --- CART ICON & ANIMATIONS --- */
+        .cart-icon-btn {
+            background: var(--sage-light);
+            color: var(--sage-dark);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+            border: none;
+            z-index: 1001;
+        }
+        
+        .cart-icon-btn:hover { background: var(--sage-primary); color: white; }
+
+        @keyframes popCart {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); background-color: var(--sage-primary); color: white; box-shadow: 0 0 15px var(--sage-primary); }
+            100% { transform: scale(1); }
+        }
+
+        .cart-pop-active {
+            animation: popCart 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--sage-dark);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        /* --- CART DRAWER --- */
+        .cart-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            display: none;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .cart-overlay.open { display: block; opacity: 1; }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0; right: 0;
+            width: 400px;
+            max-width: 90vw;
+            height: 100vh;
+            background: var(--modal-bg);
+            box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+            z-index: 2001;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .cart-drawer.open { transform: translateX(0); }
+
+        .cart-header {
+            padding: 20px 25px;
+            background: var(--sage-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--sage-primary);
+        }
+
+        .cart-header h2 {
+            margin: 0;
+            color: var(--sage-dark);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-cart {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--sage-dark);
+            transition: 0.2s;
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-cart:hover { background: var(--sage-primary); color: white; }
+
+        .cart-view-container {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        .view-hidden {
+            display: none !important;
+        }
+
+        .cart-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cart-item-card {
+            display: flex;
+            align-items: center;
+            background: var(--input-bg);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            animation: slideInRight 0.4s ease forwards;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .cart-item-card.removing { transform: translateX(100%); opacity: 0; }
+        @keyframes slideInRight { to { opacity: 1; transform: translateX(0); } }
+
+        .cart-item-img {
+            width: 60px; height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 15px;
+            background: #eee;
+        }
+
+        .cart-item-details { flex: 1; }
+        .cart-item-name { font-weight: bold; font-size: 0.95rem; color: var(--text-main); margin-bottom: 4px; display: block; }
+        .cart-item-price { color: var(--sage-dark); font-size: 0.9rem; }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2px 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .qty-btn { cursor: pointer; font-weight: bold; color: var(--sage-dark); user-select: none; padding: 2px 6px; transition: 0.2s; }
+        .qty-btn:hover { color: var(--sage-primary); transform: scale(1.2); }
+        .remove-btn { color: #aaa; cursor: pointer; padding: 5px; margin-left: 10px; transition: 0.2s; }
+        .remove-btn:hover { color: var(--danger); transform: scale(1.1); }
+
+        .cart-footer {
+            padding: 25px;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+        }
+
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-color);
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--sage-dark);
+        }
+
+        /* --- PAYMENT INTERFACE --- */
+        #payment-view {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .payment-header:hover { color: var(--sage-primary); }
+
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .pay-opt {
+            border: 2px solid var(--border-color);
+            padding: 15px 5px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-main);
+            text-align: center;
+            opacity: 0.7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .pay-opt:hover { background: var(--sage-light); opacity: 1; }
+        .pay-opt.active { 
+            background: var(--sage-primary); 
+            color: white; 
+            border-color: var(--sage-primary);
+            opacity: 1;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px var(--ai-glow);
+        }
+
+        .payment-form-container {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+            background: var(--sage-light);
+            border-radius: 12px;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .payment-form-container input {
+            padding: 15px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            outline: none;
+            background: var(--white);
+            color: var(--text-main);
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+        .payment-form-container input:focus { border-color: var(--sage-primary); box-shadow: 0 0 0 3px var(--ai-glow); }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--sage-dark);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        .checkout-btn:hover {
+            background: var(--sage-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* SUCCESS ANIMATION */
+        #success-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--sage-dark);
+            z-index: 5000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        .check-mark {
+            font-size: 80px;
+            background: white;
+            color: var(--sage-dark);
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--sage-dark);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            z-index: 3000;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: slideUpToast 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes slideUpToast { from { transform: translate(-50%, 50px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+
+        .flying-dot {
+            position: fixed;
+            width: 25px; height: 25px;
+            background: var(--sage-primary);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            box-shadow: 0 0 10px var(--sage-primary);
+        }
+
+        /* =========================================
+           NEW HERO SECTION
+           ========================================= */
+        .hero {
+            position: relative;
+            height: 95vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg-img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.camella.com.ph/wp-content/uploads/2022/03/Getting-to-Know-Bulacan-Photo-from-GMA-News-Online.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            animation: slowHeroZoom 20s infinite alternate linear;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(45, 51, 25, 0.4) 0%, rgba(18, 20, 14, 0.85) 100%);
+            z-index: 2;
+        }
+
+        .hero-box {
+            position: relative;
+            z-index: 3;
+            padding: 50px 70px;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: slideUpFade 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .hero-box h1 { 
+            font-size: 6.5rem; 
+            margin: 0; 
+            letter-spacing: 6px; 
+            color: #ffffff; 
+            font-weight: 800;
+            text-shadow: 0 0 30px rgba(138, 154, 91, 0.8);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        
+        .hero-box p { 
+            color: #f0f0f0; 
+            font-size: 1.3rem; 
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-btn { 
+            padding: 22px 70px; 
+            background: var(--sage-primary); 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: 800; 
+            font-size: 1.1rem; 
+            transition: 0.4s; 
+            display: inline-block; 
+            cursor: pointer; 
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 0 20px var(--sage-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-btn:hover { 
+            background: white; 
+            color: var(--sage-dark); 
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 40px var(--sage-primary);
+            border-color: white;
+        }
+
+        @keyframes slowHeroZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(60px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-box { padding: 30px 20px; margin: 0 15px; backdrop-filter: blur(8px); }
+            .hero-box h1 { font-size: 3.5rem; letter-spacing: 2px; }
+            .hero-box p { font-size: 1rem; }
+            .hero-btn { padding: 18px 40px; font-size: 0.9rem; }
+        }
+
+        .shop-page { padding: 100px 5%; background: var(--cream); transition: background-color 0.3s; }
+        .section-title h2 { color: var(--sage-dark); font-size: 3rem; margin-bottom: 15px; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; margin-bottom: 100px; }
+        
+        /* NEW LANDSCAPE CITY STYLES 
+        */
+        .city-landscape-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .city-card-landscape {
+            width: 100%;
+            height: 450px;
+            border-radius: 25px; /* Round corners */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 50px;
+            box-sizing: border-box;
+        }
+
+        .city-card-landscape:hover {
+            transform: scale(1.015);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        /* Overlay to make text readable over images */
+        .city-card-landscape::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 100%);
+            z-index: 1;
+            transition: background 0.3s;
+        }
+
+        .city-card-landscape:hover::before {
+            background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0) 100%);
+        }
+
+        .city-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 600px;
+        }
+
+        .city-content h3 {
+            font-size: 3.5rem;
+            margin: 0 0 10px 0;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .city-content .label {
+            background: var(--sage-primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .city-content p {
+            font-size: 1.2rem;
+            margin: 0;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        /* NEW BUTTON STYLE FOR CITIES (UPDATED FOR LANDSCAPE) */
+        .city-browse-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 25px;
+            font-size: 0.9rem;
+            align-self: flex-start;
+            backdrop-filter: blur(5px);
+        }
+        .city-browse-btn:hover {
+            background: white;
+            color: var(--sage-dark);
+            transform: translateX(10px);
+            box-shadow: 0 0 20px rgba(255,255,255,0.4);
+        }
+
+        /* === NEW MUNICIPALITY CARD STYLES === */
+        .muni-card {
+            min-height: 400px; /* Taller for better image aspect ratio */
+            border-radius: 20px; /* Rounded corners */
+            background: var(--card-bg);
+            position: relative;
+            overflow: hidden; /* Ensure image fits rounded corners */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; /* Content at bottom */
+        }
+
+        .muni-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        /* Image container occupying full space */
+        .muni-image-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            transition: transform 0.5s ease;
+        }
+
+        .muni-card:hover .muni-image-container {
+            transform: scale(1.05);
+        }
+
+        /* Overlay for text readability */
+        .muni-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 10%, rgba(0,0,0,0.4) 50%, transparent 100%);
+            z-index: 2;
+        }
+
+        .muni-content {
+            position: relative;
+            z-index: 3;
+            padding: 25px;
+            color: white;
+        }
+
+        .muni-content h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .muni-content .label {
+            color: var(--sage-primary);
+            background: rgba(255,255,255,0.9);
+            padding: 3px 10px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 5px;
+            font-size: 0.7rem;
+        }
+
+        .muni-product-text {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* New Button Style */
+        .muni-btn {
+            padding: 10px 20px;
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .muni-btn:hover {
+            background: var(--sage-primary);
+            border-color: var(--sage-primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(138, 154, 91, 0.4);
+        }
+
+        .label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--sage-primary); display: block; margin-top: 5px; }
+
+        /* --- SHOP INTERFACE --- */
+        #webpage-2 { display: none; padding: 80px 5%; min-height: 100vh; }
+        .shop-container { display: flex; gap: 40px; }
+        .sidebar { width: 250px; flex-shrink: 0; }
+        .sidebar h4 { color: var(--sage-dark); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-bottom: 15px; }
+        .cat-list { list-style: none; padding: 0; }
+        .cat-list li { padding: 8px 0; border-bottom: 1px solid var(--border-color); cursor: pointer; transition: 0.2s; font-size: 0.9rem; color: var(--text-main); }
+        .cat-list li:hover { color: var(--sage-primary); padding-left: 5px; }
+        
+        .marketplace-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 30px; 
+            flex-grow: 1; 
+            align-items: start;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 480px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 10px var(--shadow-color);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2), 0 0 0 2px var(--sage-primary);
+            border-color: transparent;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            background: #f4f4f4;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img img { transform: scale(1.1); }
+
+        .product-content-wrapper {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-price { font-weight: bold; color: var(--sage-dark); font-size: 1.2rem; }
+        
+        .product-meta { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; margin-bottom: 5px; }
+        .stars { color: #FFD700; letter-spacing: -2px; }
+        .sold-count { color: #888; font-size: 0.75rem; }
+        
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            opacity: 0.7;
+            margin: 5px 0 10px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 15px;
+            height: 3.6em;
+        }
+
+        .product-card .btn-main {
+            margin-top: auto;
+            width: 100%;
+            padding: 12px;
+            font-size: 0.9rem;
+            border-radius: 12px;
+            background: var(--sage-light);
+            color: var(--sage-dark);
+            box-shadow: none;
+            transition: all 0.2s ease;
+        }
+        
+        [data-theme="dark"] .product-card .btn-main { color: #e0e0e0; }
+        .product-card:hover .btn-main { background: var(--sage-dark); color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .product-card:hover .btn-main:active { transform: scale(0.98); }
+
+        .btn-main { padding: 20px 60px; background: var(--sage-dark); color: white; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.2rem; transition: 0.4s; display: inline-block; cursor: pointer; border: none; }
+        .btn-main:hover { background: var(--sage-primary); transform: scale(1.05); }
+
+
+        /* --- FOOTER --- */
+        footer { background: var(--black-footer); color: #E0E0E0; padding: 80px 5% 40px; }
+        .footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; }
+        .footer-logo h2 { color: var(--sage-primary); font-size: 2rem; margin: 0; letter-spacing: 2px; }
+        .footer-column h4 { color: var(--white); margin-bottom: 25px; text-transform: uppercase; letter-spacing: 2px; font-size: 1rem; border-bottom: 2px solid var(--sage-dark); display: inline-block; padding-bottom: 5px; }
+        [data-theme="dark"] .footer-column h4 { color: #e0e0e0; }
+        .footer-column ul { list-style: none; padding: 0; }
+        .footer-column ul li { margin-bottom: 12px; }
+        .footer-column ul li a { color: #AAA; text-decoration: none; cursor: pointer; }
+        .footer-bottom { text-align: center; margin-top: 60px; padding-top: 30px; border-top: 1px solid #1A1D14; color: #666; }
+
+        /* =========================================
+           AI CHAT BOT STYLES
+           ========================================= */
+        #ai-chat-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 4000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-family: 'Segoe UI', sans-serif;
+            pointer-events: none;
+        }
+        
+        #ai-chat-container > * {
+            pointer-events: auto;
+        }
+
+        #chat-window {
+            width: 360px;
+            height: 550px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.5) inset;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            animation: bounceInUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: var(--text-main);
+            transform-origin: bottom right;
+        }
+
+        [data-theme="dark"] #chat-window {
+            background: rgba(30, 30, 30, 0.95);
+            border-color: #444;
+        }
+
+        @keyframes bounceInUp {
+            0% { opacity: 0; transform: translateY(50px) scale(0.8); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        #chat-header {
+            background: linear-gradient(135deg, var(--sage-dark), var(--sage-primary));
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: var(--cream);
+        }
+
+        .msg { 
+            max-width: 85%; 
+            padding: 12px 18px; 
+            border-radius: 18px; 
+            font-size: 0.95rem; 
+            line-height: 1.5; 
+            position: relative;
+        }
+        .msg.bot { 
+            background: white; 
+            color: var(--sage-deep); 
+            align-self: flex-start; 
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        [data-theme="dark"] .msg.bot { background: #2d2d2d; color: #e0e0e0; border-color: #444; }
+        
+        .msg.user { 
+            background: var(--sage-primary); 
+            color: white; 
+            align-self: flex-end; 
+            border-bottom-right-radius: 4px; 
+            box-shadow: 0 5px 15px var(--ai-glow);
+        }
+
+        #chat-input-area {
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid var(--border-color);
+            background: var(--white);
+        }
+
+        #chat-input-area input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 25px;
+            border: 2px solid var(--border-color);
+            outline: none;
+            background: var(--input-bg);
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+        #chat-input-area input:focus { border-color: var(--sage-primary); }
+
+        .chat-btn-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .chat-cta-bubble {
+            background: white;
+            color: var(--sage-dark);
+            padding: 10px 18px;
+            border-radius: 20px 20px 4px 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            font-weight: bold;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateX(-10px);
+            animation: fadeInSlide 0.5s 1s forwards, floatBubble 3s ease-in-out infinite;
+            white-space: nowrap;
+            position: relative;
+            border: 1px solid var(--sage-light);
+        }
+        
+        [data-theme="dark"] .chat-cta-bubble {
+            background: #2d2d2d;
+            color: #fff;
+            border-color: #444;
+        }
+
+        @keyframes fadeInSlide {
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        #chat-toggle-btn {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--sage-primary), var(--sage-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(79, 93, 47, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 2;
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+
+        #chat-toggle-btn::after {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            border-radius: 50%;
+            border: 2px solid var(--sage-primary);
+            opacity: 0;
+            animation: ripple 2s infinite;
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        #chat-toggle-btn:hover { 
+            transform: scale(1.1) rotate(-5deg); 
+            box-shadow: 0 15px 40px rgba(79, 93, 47, 0.6);
+        }
+
+        .typing-indicator { font-size: 0.8rem; color: #777; margin-bottom: 5px; font-style: italic; display: none; }
+
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 15px; padding: 15px 10px; }
+            .nav-right { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+            .search-bar { width: 100%; }
+            .search-bar input { width: 100%; }
+            .nav-links { display: flex; gap: 10px; font-size: 0.8rem; flex-wrap: wrap; justify-content: center; width: 100%; }
+            .nav-links a { margin-left: 0; }
+            .lang-select { padding: 5px 10px; font-size: 0.8rem; }
+            
+            .shop-page { padding: 50px 15px; }
+            .section-title h2 { font-size: 2rem; }
+            
+            .grid-container { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+            .marketplace-grid { grid-template-columns: repeat(auto-fill, minmax(100%, 1fr)); gap: 20px; }
+            
+            .shop-container { flex-direction: column; }
+            .sidebar { width: 100%; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+            .cat-list { display: flex; gap: 10px; }
+            .cat-list li { padding: 6px 15px; background: var(--sage-light); border-radius: 20px; border: none; font-size: 0.8rem; }
+            
+            .product-card { min-height: auto; }
+            .product-img { height: 160px; }
+            
+            .footer-container { grid-template-columns: 1fr; text-align: center; }
+            .footer-column h4 { border-bottom: none; text-decoration: underline; }
+            
+            #chat-window { width: 90vw; height: 60vh; bottom: 100px; right: 5vw; }
+            .cart-drawer { width: 100%; max-width: 100%; }
+            .chat-cta-bubble { display: none; }
+            
+            /* ADJUSTMENT FOR MOBILE LANDSCAPE CARDS */
+            .city-content h3 { font-size: 2rem; }
+            .city-card-landscape { height: 350px; padding: 25px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="search-bar">
+            <input type="text" id="search-input" data-placeholder-key="search_placeholder" placeholder="Search heritage products..." onkeypress="handleSearch(event)">
+        </div>
+        <div class="nav-right">
+            <div class="nav-links">
+                <a onclick="showPage(1)" data-translate="nav_home">Home</a>
+                <a href="#footer-section" data-translate="nav_about">About</a>
+                <a href="#footer-section" data-translate="nav_contact">Contact</a>
+                <a onclick="filterShop('all')" style="color: var(--sage-primary);" data-translate="nav_shop">Shop</a>
+            </div>
+            
+            <div class="lang-select-wrapper">
+                <select class="lang-select" id="lang-switcher" onchange="changeLanguage(this.value)">
+                    <option value="en">🇺🇸 EN</option>
+                    <option value="tl">🇵🇭 TL</option>
+                    <option value="cn">🇨🇳 CN</option>
+                    <option value="ru">🇷🇺 RU</option>
+                </select>
+            </div>
+
+            <button class="theme-toggle-btn" onclick="toggleTheme()" id="theme-btn" title="Toggle Dark Mode">
+                🌙
+            </button>
+            
+            <button class="cart-icon-btn" id="cart-trigger" onclick="toggleCartDrawer()">
+                 <span class="cart-badge" id="cart-count">0</span>
+                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="ai-chat-container">
+        <div id="chat-window">
+            <div id="chat-header">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <div style="width:30px; height:30px; background:rgba(255,255,255,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="m5 7 2.07 1.38a1 1 0 0 0 1.25-.13l1.83-1.83a1 1 0 0 1 1.42 0l1.83 1.83a1 1 0 0 0 1.25.13L19 7"/><path d="M5 12h14"/><path d="M5 17h14"/><path d="M4 22h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"/></svg>
+                    </div>
+                    <div>
+                        <span style="font-weight:800; letter-spacing:0.5px; font-size:1.1rem;">Marikit A.I</span>
+                        <div style="font-size:0.75rem; opacity:0.8;">Always online</div>
+                    </div>
+                </div>
+                <div style="cursor:pointer; width:30px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:rgba(0,0,0,0.1); transition:0.2s;" onclick="toggleChat()" onmouseover="this.style.background='rgba(0,0,0,0.2)'" onmouseout="this.style.background='rgba(0,0,0,0.1)'">✕</div>
+            </div>
+            <div id="chat-messages">
+                <div class="msg bot">Mabuhay! I am your BulaCart assistant. How can I help you explore Bulacan's treasures today? 🌿</div>
+            </div>
+            <div id="typing" class="typing-indicator" style="padding-left:20px;">AI is thinking...</div>
+            <div id="chat-input-area">
+                <input type="text" id="user-msg" placeholder="Ask about products or towns..." onkeypress="if(event.key==='Enter') sendToAI()">
+                <button onclick="sendToAI()" style="border:none; background:var(--sage-dark); color:white; border-radius:50%; width:40px; height:40px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="chat-btn-wrapper">
+            <div class="chat-cta-bubble">Need help? Chat me!</div>
+            <div id="chat-toggle-btn" onclick="toggleChat()">
+                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="10" rx="2" />
+                    <circle cx="12" cy="5" r="2" />
+                    <path d="M12 7v4" />
+                    <line x1="8" y1="16" x2="8" y2="16" />
+                    <line x1="16" y1="16" x2="16" y2="16" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-overlay">
+        <div class="check-mark">✓</div>
+        <h2 data-translate="success_title">SUCCESSFUL PURCHASE</h2>
+        <p data-translate="success_msg">Thank you for using BulaCart!</p>
+        <button class="btn-main" style="background:white; color:var(--sage-dark); margin-top:30px;" onclick="closeSuccess()" data-translate="success_btn">Continue Shopping</button>
+    </div>
+
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCartDrawer()"></div>
+    
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2 data-translate="cart_title">Your Heritage Cart</h2>
+            <div class="close-cart" onclick="toggleCartDrawer()">✕</div>
+        </div>
+        
+        <div id="cart-main-view" class="cart-view-container">
+            <div id="cart-items-container" class="cart-body"></div>
+
+            <div class="cart-footer">
+                <div class="cart-summary-row">
+                    <span data-translate="cart_subtotal">Subtotal</span>
+                    <span id="cart-subtotal">₱0</span>
+                </div>
+                <div class="cart-summary-row">
+                    <span data-translate="cart_shipping">Shipping</span>
+                    <span style="color:var(--sage-primary);">FREE</span>
+                </div>
+                
+                <div class="cart-total-row">
+                    <span data-translate="cart_total">Total</span>
+                    <span id="cart-total">₱0</span>
+                </div>
+
+                <button class="checkout-btn" onclick="showPaymentInterface()" data-translate="btn_checkout">PROCEED TO CHECKOUT</button>
+            </div>
+        </div>
+
+        <div id="payment-view" class="view-hidden">
+            <div class="payment-header" onclick="hidePaymentInterface()">
+                <span style="font-size:1.2rem;">←</span> <strong>Back to Cart</strong>
+            </div>
+
+            <div style="text-align:center; padding:10px 0;">
+                <h3 style="margin:0; color:var(--sage-dark);">Secure Checkout</h3>
+                <p style="margin:5px 0; font-size:0.9rem; color:var(--text-main);">Amount to Pay: <span id="pay-amount-display" style="font-weight:bold;">₱0</span></p>
+            </div>
+
+            <h4 style="margin:0; border-bottom:1px solid var(--border-color); padding-bottom:5px;">Select Payment Method</h4>
+            
+            <div class="payment-methods-grid">
+                <div class="pay-opt active" onclick="selectPayment('GCASH')">
+                    <span>GCASH</span>
+                </div>
+                <div class="pay-opt" onclick="selectPayment('PAYPAL')">
+                    <span>PAYPAL</span>
+                </div>
+                <div class="pay-opt" onclick="selectPayment('CASH')">
+                    <span>COD</span>
+                </div>
+            </div>
+
+            <div class="payment-form-container" id="digital-payment-form">
+                <h4 id="payment-form-title" style="margin:0; font-size:0.9rem; color:var(--sage-dark);">GCash Account Details</h4>
+                <input type="text" id="acc-name" data-placeholder-key="pay_name" placeholder="Account Name">
+                <input type="text" id="acc-number" data-placeholder-key="pay_num" placeholder="Account Number (09xx...)">
+            </div>
+
+            <button class="checkout-btn" style="margin-top:auto;" onclick="processCheckout()">PLACE ORDER</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-msg">Added to Cart! 🌿</div>
+
+    <div id="webpage-1">
+        <section class="hero">
+            <div class="hero-bg-img"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-box">
+                <h1>BulaCart</h1>
+                <p data-translate="hero_sub">The Heart of Bulacan, Delivered to Your Door.</p>
+                <button onclick="filterShop('all')" class="hero-btn" data-translate="hero_btn">EXPLORE SHOP</button>
+            </div>
+        </section>
+
+        <section class="shop-page">
+            <div class="section-title"><h2 data-translate="sec_cities">Featured Cities</h2></div>
+            
+            <div class="city-landscape-grid">
+                
+                <div class="city-card-landscape" onclick="filterShop('Malolos City')" 
+                     style="background-image: url('https://scontent.fcrk1-5.fna.fbcdn.net/v/t39.30808-6/486270066_1115726257235195_4756043439781625389_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeH8xglLPfutaYymJpR4ew6KWv3JCIw76a5a_ckIjDvprlQCkUSW0UIWqgIRJX8jPydBVXrMqYbtwZkeUQNhaIsg&_nc_ohc=9ZxD2acodLEQ7kNvwFViZNE&_nc_oc=AdleK9qtOcP0ptTBVVpVGIk3m1Dx4vhdZBHWE3gB_pIbUjNSqYCLXz8nB4KWk6ZeI_o&_nc_zt=23&_nc_ht=scontent.fcrk1-5.fna&_nc_gid=XTiXjrqB1R1P3nYVklzSTw&oh=00_Afu9eh2s11C90xoqrY6jkK7CLqKWLKu32rq5-hPoJBQOjw&oe=69933566');">
+                    <div class="city-content">
+                        <h3>MALOLOS CITY</h3>
+                        <span class="label" data-translate="card_ind">Industry</span>
+                        <p data-translate="ind_malolos">Heritage Food & Pabalat</p>
+                        <button class="city-browse-btn">Browse Malolos Now!!</button>
+                    </div>
+                </div>
+                
+                <div class="city-card-landscape" onclick="filterShop('Meycauayan City')"
+                     style="background-image: url('https://www.shutterstock.com/shutterstock/videos/1091673873/thumb/11.jpg?ip=x480');">
+                    <div class="city-content">
+                        <h3>MEYCAUAYAN CITY</h3>
+                        <span class="label" data-translate="card_ind">Industry</span>
+                        <p data-translate="ind_meyc">Jewelry & Leather</p>
+                        <button class="city-browse-btn">Browse Meycauayan Now!!</button>
+                    </div>
+                </div>
+
+                <div class="city-card-landscape" onclick="filterShop('SJDM')"
+                     style="background-image: url('https://csjdm.gov.ph/wp-content/uploads/2024/07/450532030_806342601683290_7255572527542860329_n.jpg');">
+                    <div class="city-content">
+                        <h3>CITY OF SAN JOSE DEL MONTE</h3>
+                        <span class="label" data-translate="card_ind">Industry</span>
+                        <p data-translate="ind_sjdm">Agri-Poultry</p>
+                        <button class="city-browse-btn">Browse SJDM Now!!</button>
+                    </div>
+                </div>
+
+                <div class="city-card-landscape" onclick="filterShop('Baliwag City')"
+                     style="background-image: url('https://assets.bluprint-onemega.com/wp-content/uploads/2017/11/gloreitta-screenie.jpg');">
+                    <div class="city-content">
+                        <h3>BALIWAG CITY</h3>
+                        <span class="label" data-translate="card_ind">Industry</span>
+                        <p data-translate="ind_baliwag">Buntal & Lechon</p>
+                        <button class="city-browse-btn">Browse Baliwag Now!!</button>
+                    </div>
+                </div>
+
+            </div>
+            <div class="section-title"><h2 data-translate="sec_muni">Municipalities</h2></div>
+            <div id="municipality-grid" class="grid-container" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));"></div>
+        </section>
+    </div>
+
+    <div id="webpage-2">
+        <div class="section-title">
+            <h2 id="shop-title" data-translate="shop_main_title">Heritage Marketplace</h2>
+            <p data-translate="shop_sub">Direct from Bulakenyo Artisans.</p>
+        </div>
+        <div class="shop-container">
+            <aside class="sidebar">
+                <h4 data-translate="sidebar_title">Browse by Town</h4>
+                <ul class="cat-list" id="sidebar-cats">
+                    <li onclick="filterShop('all')"><strong data-translate="show_all">Show All</strong></li>
+                </ul>
+            </aside>
+            <div class="marketplace-grid" id="product-list"></div>
+        </div>
+    </div>
+
+    <footer id="footer-section">
+        <div class="footer-container">
+            <div class="footer-column footer-logo">
+                <h2>BulaCart</h2>
+                <p data-translate="footer_desc">Bringing the timeless artistry and flavors of Bulacan to every doorstep.</p>
+            </div>
+            <div class="footer-column">
+                <h4 data-translate="footer_links">Quick Links</h4>
+                <ul>
+                    <li><a onclick="showPage(1)" data-translate="nav_home">Home</a></li>
+                    <li><a onclick="filterShop('all')" data-translate="nav_shop">Shop Directory</a></li>
+                    <li><a href="#" data-translate="nav_about">About Bulacan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 data-translate="footer_trend">Trending</h4>
+                <ul>
+                    <li><a onclick="filterShop('Malolos City')">Malolos</a></li>
+                    <li><a onclick="filterShop('San Miguel')">San Miguel</a></li>
+                    <li><a onclick="filterShop('Santa Maria')">Santa Maria</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 data-translate="nav_contact">Contact Us</h4>
+                <ul style="list-style:none; padding:0; color:#AAA;">
+                    <li>📍 Malolos City, Bulacan</li>
+                    <li>📞 +63 (044) 123-4567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 BulaCart Philippines</p>
+        </div>
+    </footer>
+
+    <script>
+        const cities = ["Malolos City", "Meycauayan City", "SJDM", "Baliwag City"];
+        const towns = ["Santa Maria", "San Miguel", "Bocaue", "Pandi", "Calumpit", "Bustos", "Paombong", "Angat", "Guiguinto", "Hagonoy", "Doña Remedios Trinidad", "Norzagaray", "Obando", "San Ildefonso", "San Rafael", "Bulakan", "Balagtas", "Plaridel", "Pulilan"];
+        
+        let currentLang = 'en';
+
+        // Approximate Exchange Rates (Base: PHP)
+        const currencyConfig = {
+            en: { rate: 0.018, symbol: '$' }, // USD
+            tl: { rate: 1, symbol: '₱' }, // PHP
+            cn: { rate: 0.13, symbol: '¥' }, // CNY
+            ru: { rate: 1.6, symbol: '₽' }  // RUB
+        };
+
+        // Translation Dictionary
+        const translations = {
+            en: {
+                nav_home: "Home", nav_about: "About", nav_contact: "Contact", nav_shop: "Shop",
+                search_placeholder: "Search heritage products...",
+                hero_sub: "The Heart of Bulacan, Delivered to Your Door.", hero_btn: "EXPLORE SHOP",
+                sec_cities: "Featured Cities", sec_muni: "Municipalities",
+                card_ind: "Industry", 
+                ind_malolos: "Heritage Food & Pabalat", ind_meyc: "Jewelry & Leather",
+                ind_sjdm: "Agri-Poultry", ind_baliwag: "Buntal & Lechon",
+                ind_native: "Native Product",
+                shop_main_title: "Heritage Marketplace", shop_sub: "Direct from Bulakenyo Artisans.",
+                sidebar_title: "Browse by Town", show_all: "Show All",
+                btn_add: "Add to Cart", btn_checkout: "PROCEED TO CHECKOUT",
+                cart_title: "Your Heritage Cart", cart_empty: "Your cart is currently empty.", cart_total: "Total:",
+                cart_subtotal: "Subtotal", cart_shipping: "Shipping",
+                success_title: "SUCCESSFUL PURCHASE", success_msg: "Thank you for using BulaCart!", success_btn: "Continue Shopping",
+                footer_desc: "Bringing the timeless artistry and flavors of Bulacan to every doorstep.",
+                footer_links: "Quick Links", footer_trend: "Trending",
+                pay_name: "Account Name", pay_num: "Account Number (09xx...)",
+                sold: "sold", shipping: "Free Shipping"
+            },
+            tl: {
+                nav_home: "Tahanan", nav_about: "Tungkol", nav_contact: "Kontak", nav_shop: "Mamili",
+                search_placeholder: "Maghanap ng produkto...",
+                hero_sub: "Ang Puso ng Bulacan, Ihahatid sa Inyong Pinto.", hero_btn: "MAMILI NA",
+                sec_cities: "Mga Lungsod", sec_muni: "Mga Munisipalidad",
+                card_ind: "Industriya", 
+                ind_malolos: "Pagkain at Pabalat", ind_meyc: "Alahas at Katad",
+                ind_sjdm: "Agrikultura", ind_baliwag: "Buntal at Lechon",
+                ind_native: "Katutubong Produkto",
+                shop_main_title: "Pamilihan ng Pamana", shop_sub: "Direkta mula sa mga Artistanong Bulakenyo.",
+                sidebar_title: "Piliin ang Bayan", show_all: "Ipakita Lahat",
+                btn_add: "Idagdag sa Cart", btn_checkout: "TULOY SA PAGBAYAD",
+                cart_title: "Ang Iyong Cart", cart_empty: "Walang laman ang cart.", cart_total: "Kabuuan:",
+                cart_subtotal: "Subtotal", cart_shipping: "Shipping",
+                success_title: "MATAGUMPAY", success_msg: "Salamat sa paggamit ng BulaCart!", success_btn: "Ipagpatuloy ang Pamimili",
+                footer_desc: "Dala ang sining at lasa ng Bulacan sa bawat tahanan.",
+                footer_links: "Mabilis na Links", footer_trend: "Sikat Ngayon",
+                pay_name: "Pangalan sa Account", pay_num: "Numero ng Account (09xx...)",
+                sold: "nabenta", shipping: "Libreng Shipping"
+            },
+            cn: {
+                nav_home: "首页", nav_about: "关于", nav_contact: "联系", nav_shop: "商店",
+                search_placeholder: "搜索传统产品...",
+                hero_sub: "布拉干的精髓，送货上门。", hero_btn: "探索商店",
+                sec_cities: "特色城市", sec_muni: "市镇",
+                card_ind: "行业", 
+                ind_malolos: "传统食品与包装艺术", ind_meyc: "珠宝与皮革",
+                ind_sjdm: "农业家禽", ind_baliwag: "编织与烤乳猪",
+                ind_native: "本地产品",
+                shop_main_title: "遗产市场", shop_sub: "直接来自布拉干工匠。",
+                sidebar_title: "按城镇浏览", show_all: "显示所有",
+                btn_add: "加入购物车", btn_checkout: "进行结算",
+                cart_title: "您的购物车", cart_empty: "购物车是空的。", cart_total: "总计:",
+                cart_subtotal: "小计", cart_shipping: "运费",
+                success_title: "购买成功", success_msg: "感谢您使用 BulaCart！", success_btn: "继续购物",
+                footer_desc: "将布拉干的永恒艺术和风味带到每个家门口。",
+                footer_links: "快速链接", footer_trend: "热门趋势",
+                pay_name: "账户名称", pay_num: "账号 (09xx...)",
+                sold: "已售", shipping: "免运费"
+            },
+            ru: {
+                nav_home: "Главная", nav_about: "О нас", nav_contact: "Контакты", nav_shop: "Магазин",
+                search_placeholder: "Поиск товаров...",
+                hero_sub: "Сердце Булакана с доставкой к вашей двери.", hero_btn: "В МАГАЗИН",
+                sec_cities: "Популярные города", sec_muni: "Муниципалитеты",
+                card_ind: "Отрасль", 
+                ind_malolos: "Еда и искусство Пабалат", ind_meyc: "Ювелирные изделия и кожа",
+                ind_sjdm: "Сельское хозяйство", ind_baliwag: "Плетение и Лечон",
+                ind_native: "Местный продукт",
+                shop_main_title: "Рынок наследия", shop_sub: "Напрямую от ремесленников Булакана.",
+                sidebar_title: "Обзор по городам", show_all: "Показать все",
+                btn_add: "В корзину", btn_checkout: "ОФОРМИТЬ ЗАКАЗ",
+                cart_title: "Ваша корзина", cart_empty: "Корзина пуста.", cart_total: "Итого:",
+                cart_subtotal: "Подытог", cart_shipping: "Доставка",
+                success_title: "УСПЕШНАЯ ПОКУПКА", success_msg: "Спасибо, что выбрали BulaCart!", success_btn: "Продолжить покупки",
+                footer_desc: "Приносим вечное искусство и вкусы Булакана в каждый дом.",
+                footer_links: "Ссылки", footer_trend: "В тренде",
+                pay_name: "Имя аккаунта", pay_num: "Номер счета (09xx...)",
+                sold: "продано", shipping: "Бесплатная доставка"
+            }
+        };
+
+        const products = [
+            // MALOLOS
+            { 
+                name: "Ensaymada Supreme (6pcs)", town: "Malolos City", price: 130, oldPrice: 150, img: "https://www.womanscribbles.net/wp-content/uploads/2025/04/ensaymada-18-720x720.jpg", sale: false, ship: true, rating: 4.9, sold: "5.2k", 
+                desc: {
+                    en: "Authentic Malolos ensaymada with generous cheese topping.",
+                    tl: "Tunay na ensaymada ng Malolos na may maraming keso.",
+                    cn: "正宗马洛洛斯面包，配有丰富的奶酪配料。",
+                    ru: "Настоящая энсаймада из Малолоса с щедрой сырной начинкой."
+                }
+            },
+            { 
+                name: "Inipit Square (Classic)", town: "Malolos City", price: 25, oldPrice: 30, img: "https://foodpanda.dhmedia.io/image/darkstores/nv-global-catalog/ph/cfca96d3-98c6-4c47-be19-331533f4a819.png?height=480", sale: false, ship: false, rating: 4.7, sold: "12k", 
+                desc: {
+                    en: "Classic sponge cake sandwich, a local favorite snack.",
+                    tl: "Klasikong sponge cake sandwich, paboritong meryenda ng bayan.",
+                    cn: "经典海绵蛋糕三明治，当地人最爱的小吃。",
+                    ru: "Классический бисквитный сэндвич, любимая местная закуска."
+                }
+            },
+            { 
+                name: "Empanada de Kaliskis", town: "Malolos City", price: 45, oldPrice: 55, img: "https://images.yummy.ph/yummy/uploads/2018/10/Empanada-de-Kaliskis-003-1.jpg", sale: true, ship: false, rating: 5.0, sold: "850", 
+                desc: {
+                    en: "Crispy, flaky pastry shell with savory chicken filling.",
+                    tl: "Malutong at manipis na pastry na may palaman na manok.",
+                    cn: "酥脆片状糕点，内含美味鸡肉馅。",
+                    ru: "Хрустящая слоеная выпечка с пикантной куриной начинкой."
+                }
+            },
+            { 
+                name: "Framed Pabalat Art", town: "Malolos City", price: 995, oldPrice: 1200, img: "https://www.rappler.com/tachyon/2021/06/51596281_2141964239205761_694361336905203712_n.jpeg", sale: true, ship: true, rating: 4.8, sold: "120", 
+                desc: {
+                    en: "Intricate paper cutting art, preserved in a glass frame.",
+                    tl: "Detalyadong sining ng paggupit ng papel, nakapreserba sa salamin.",
+                    cn: "精致的剪纸艺术，保存在玻璃框中。",
+                    ru: "Сложное искусство вырезания из бумаги, в стеклянной рамке."
+                }
+            },
+            { 
+                name: "Educational Wooden Toy", town: "Malolos City", price: 150, oldPrice: 200, img: "https://www.keywestinternationale.com.ph/wp-content/uploads/2024/12/Wooden-Toys-Manila-1.jpg", sale: false, ship: false, rating: 4.6, sold: "340", 
+                desc: {
+                    en: "Handcrafted wooden toy safe for toddlers.",
+                    tl: "Gawang-kamay na laruang kahoy na ligtas sa mga bata.",
+                    cn: "手工制作的木制玩具，适合幼儿。",
+                    ru: "Деревянная игрушка ручной работы, безопасна для малышей."
+                }
+            },
+            
+            // BALIWAG
+            { 
+                name: "Baliwag Lechon Manok", town: "Baliwag City", price: 410, oldPrice: 450, img: "https://www.baliwaglechonmanok.com/upload/assets/9PvEe2qJf69brPXooqa5dtqLXxqyHKCzhFtMOFWznDoVgGgpdX.jpg", sale: false, ship: true, rating: 4.9, sold: "15k", 
+                desc: {
+                    en: "Juicy roasted chicken with signature herbs and spices.",
+                    tl: "Malinamnam na inihaw na manok na may espesyal na timpla.",
+                    cn: "多汁的烤鸡，配有招牌香草和香料。",
+                    ru: "Сочная жареная курица с фирменными травами и специями."
+                }
+            },
+            { 
+                name: "Premium Buntal Hat", town: "Baliwag City", price: 1500, oldPrice: 2000, img: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Buntaljfccc.JPG", sale: true, ship: true, rating: 5.0, sold: "85", 
+                desc: {
+                    en: "World-class woven hat made from Buntal fibers.",
+                    tl: "Pandaigdigang kalidad na sumbrero mula sa hibla ng Buntal.",
+                    cn: "由 Buntal 纤维制成的世界级编织帽。",
+                    ru: "Плетеная шляпа мирового класса из волокон Бунтал."
+                }
+            },
+            { 
+                name: "Baliwag Pandesal (Pack)", town: "Baliwag City", price: 25, oldPrice: 35, img: "https://img06.weeecdn.com/product/image/461/709/4F8DBB7452E73BC3.png!c750x0.jpeg", sale: false, ship: false, rating: 4.5, sold: "20k", 
+                desc: {
+                    en: "Soft, fluffy breakfast rolls perfect for coffee.",
+                    tl: "Malambot na pandesal na perpekto sa kape.",
+                    cn: "松软的早餐卷，配咖啡完美。",
+                    ru: "Мягкие, пышные булочки для завтрака, идеально подходят к кофе."
+                }
+            },
+            { 
+                name: "Lechon Paksiw (450g)", town: "Baliwag City", price: 215, oldPrice: 250, img: "https://images.freshop.ncrcloud.com/1564405684710184106/d290b839c6847020fa0a4bdd10600378_large.png", sale: false, ship: false, rating: 4.7, sold: "3.2k", 
+                desc: {
+                    en: "Stewed roasted pork in savory liver sauce.",
+                    tl: "Nilagang lechon sa masarap na sarsa ng atay.",
+                    cn: "美味肝酱炖烤猪肉。",
+                    ru: "Тушеная жареная свинина в пикантном печеночном соусе."
+                }
+            },
+            { 
+                name: "Burong Isda (Jar)", town: "Baliwag City", price: 120, oldPrice: 150, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHZT5Sv_93RTNSHC1WFugf2aq-PNT3ueiL6Q&s", sale: false, ship: false, rating: 4.6, sold: "900", 
+                desc: {
+                    en: "Fermented rice with fish, best side dish for fried food.",
+                    tl: "Binurong kanin at isda, masarap na kapareha ng prito.",
+                    cn: "发酵鱼米饭，油炸食品的最佳配菜。",
+                    ru: "Ферментированный рис с рыбой, лучший гарнир к жареному."
+                }
+            },
+
+            // MEYCAUAYAN
+            { 
+                name: "Gold Wedding Band", town: "Meycauayan City", price: 3800, oldPrice: 4200, img: "https://cdn.shopify.com/s/files/1/1587/6949/files/Frosted_Rose_Gold_Plated_Titanium_Wedding_Band_D3.jpg?5707623750973844887", sale: true, ship: true, rating: 5.0, sold: "210", 
+                desc: {
+                    en: "Handcrafted 18k gold ring from the jewelry capital.",
+                    tl: "Gawang-kamay na 18k gintong singsing mula sa kapital ng alahas.",
+                    cn: "来自珠宝之都的手工 18k 金戒指。",
+                    ru: "Кольцо из 18-каратного золота ручной работы из ювелирной столицы."
+                }
+            },
+            { 
+                name: "Genuine Leather Belt", town: "Meycauayan City", price: 350, oldPrice: 500, img: "https://down-ph.img.susercontent.com/file/2555ca00fba62522e74b29ceb89f9db1", sale: false, ship: false, rating: 4.8, sold: "1.1k", 
+                desc: {
+                    en: "Durable carabao leather belt for everyday wear.",
+                    tl: "Matibay na sinturon na balat ng kalabaw.",
+                    cn: "耐用的水牛皮皮带，适合日常佩戴。",
+                    ru: "Прочный ремень из кожи карабао для повседневной носки."
+                }
+            },
+            { 
+                name: "Leather Handbag", town: "Meycauayan City", price: 1200, oldPrice: 1800, img: "https://images.summitmedia-digital.com/spotph/images/2017/09/18/the-tannery-640-2.jpg", sale: true, ship: true, rating: 4.9, sold: "450", 
+                desc: {
+                    en: "Stylish and sturdy pure leather tote bag.",
+                    tl: "Estilo at matibay na bag na purong katad.",
+                    cn: "时尚坚固的纯皮手提包。",
+                    ru: "Стильная и прочная сумка из натуральной кожи."
+                }
+            },
+            { 
+                name: "Native Puto (Tub)", town: "Meycauayan City", price: 150, oldPrice: 180, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIFUnGRc7UMgYFY7Tcw3g5fKLBaE8ZUoUMpQ&s", sale: false, ship: false, rating: 4.5, sold: "3.5k", 
+                desc: {
+                    en: "Steamed rice cakes, fluffy and slightly sweet.",
+                    tl: "Puto na malambot at medyo matamis.",
+                    cn: "蒸米糕，松软微甜。",
+                    ru: "Паровые рисовые лепешки, пышные и слегка сладкие."
+                }
+            },
+            { 
+                name: "Silver Local Earrings", town: "Meycauayan City", price: 450, oldPrice: 600, img: "https://silverorigins.com/cdn/shop/products/sea-breeze-earrings-406281.jpg?v=1675362082", sale: false, ship: false, rating: 4.8, sold: "670", 
+                desc: {
+                    en: "925 Sterling silver earrings with intricate design.",
+                    tl: "925 Sterling silver na hikaw na may detalyadong disenyo.",
+                    cn: "925 纯银耳环，设计精美。",
+                    ru: "Серьги из стерлингового серебра 925 пробы со сложным дизайном."
+                }
+            },
+
+            // SJDM
+            { 
+                name: "Fresh Whole Chicken (kg)", town: "SJDM", price: 180, oldPrice: 210, img: "https://safeselect.ph/cdn/shop/products/Chicken_Whole_1200x1200.jpg?v=1641872013", sale: false, ship: false, rating: 4.8, sold: "50k", 
+                desc: {
+                    en: "Farm fresh dressed chicken, delivered daily.",
+                    tl: "Sariwang manok mula sa farm, inihahatid araw-araw.",
+                    cn: "农场新鲜宰杀的鸡肉，每日送达。",
+                    ru: "Свежая фермерская курица, ежедневная доставка."
+                }
+            },
+            { 
+                name: "Assorted Kakanin Bilao", town: "SJDM", price: 350, oldPrice: 450, img: "https://i.pinimg.com/736x/69/88/7f/69887f2b04607c6b0e137e13d6fce446.jpg", sale: true, ship: false, rating: 4.9, sold: "1.8k", 
+                desc: {
+                    en: "Festive platter of sapin-sapin, biko, and pichi-pichi.",
+                    tl: "Bilao ng sapin-sapin, biko, at pichi-pichi.",
+                    cn: "节日拼盘：sapin-sapin, biko 和 pichi-pichi。",
+                    ru: "Праздничное ассорти: сапин-сапин, бико и пичи-пичи."
+                }
+            },
+            { 
+                name: "Fresh Eggs (Tray)", town: "SJDM", price: 210, oldPrice: 250, img: "https://freshoptions.ph/cdn/shop/collections/egg_1200x1200.jpg?v=1616665092", sale: false, ship: false, rating: 4.7, sold: "22k", 
+                desc: {
+                    en: "Large organic brown eggs from local poultry.",
+                    tl: "Malalaking organic na itlog mula sa lokal na manukan.",
+                    cn: "来自当地家禽的大型有机红皮鸡蛋。",
+                    ru: "Крупные органические коричневые яйца от местной птицефабрики."
+                }
+            },
+            { 
+                name: "Cassava Cake", town: "SJDM", price: 250, oldPrice: 300, img: "https://www.pinoycookingrecipes.com/uploads/7/6/7/8/7678114/photo-1597116344525-1_orig.jpg", sale: false, ship: false, rating: 4.8, sold: "2.1k", 
+                desc: {
+                    en: "Creamy cassava cake topped with custard.",
+                    tl: "Creamy na cassava cake na may custard sa ibabaw.",
+                    cn: "奶油木薯蛋糕，上面覆盖着蛋奶沙司。",
+                    ru: "Сливочный пирог из маниоки с заварным кремом."
+                }
+            },
+            { 
+                name: "Native Longganisa", town: "SJDM", price: 160, oldPrice: 200, img: "https://www.pampangasbest.com/wp-content/uploads/2016/04/Native-Longaniza.jpg", sale: false, ship: false, rating: 4.7, sold: "4.3k", 
+                desc: {
+                    en: "Garlicky pork sausage, perfect for breakfast.",
+                    tl: "Longganisang puno ng bawang, perpekto sa almusal.",
+                    cn: "大蒜味猪肉香肠，非常适合早餐。",
+                    ru: "Чесночная свиная колбаса, идеально подходит для завтрака."
+                }
+            },
+
+            // SANTA MARIA
+            { 
+                name: "Pork Chicharon Bagnet", town: "Santa Maria", price: 170, oldPrice: 220, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRRKCeXKE46RWSA9-OZmPWhjlB_HIos5oVKg&s", sale: true, ship: true, rating: 4.9, sold: "8.9k", 
+                desc: {
+                    en: "Crunchy deep-fried pork belly with fat and meat.",
+                    tl: "Malutong na chicharon na may taba at laman.",
+                    cn: "酥脆的炸五花肉，肥瘦相间。",
+                    ru: "Хрустящая жареная свиная грудинка с жиром и мясом."
+                }
+            },
+            { 
+                name: "Puro Chicharon Laman", town: "Santa Maria", price: 50, oldPrice: 80, img: "https://scontent.fcrk1-1.fna.fbcdn.net/v/t1.6435-9/106420276_157818725866674_1512579915332050610_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_ohc=86B72LaOMREQ7kNvwG6hvXb&_nc_oc=Adk5uyHDZ6-O0M8Wh-DITXWmojSBtFFUfRCIQVrDuxqjflyo6VDsi4FRjwVGQF-CBXo&_nc_zt=23&_nc_ht=scontent.fcrk1-1.fna&_nc_gid=NKo7XV3OjNIe2JTDPJtLHA&oh=00_AftPe9surVVQ53j3CbYTXPWVLvAit9NECYPXBNZnxsF_bA&oe=69ACC7DE", sale: false, ship: false, rating: 4.6, sold: "5.5k", 
+                desc: {
+                    en: "Backfat chicharon, salted and fried to perfection.",
+                    tl: "Chicharon na galing sa likod, inasinan at pinirito.",
+                    cn: "背膘炸猪皮，咸香酥脆。",
+                    ru: "Чичарон из спинного жира, соленый и идеально прожаренный."
+                }
+            },
+            { 
+                name: "Tabaron Cracklings", town: "Santa Maria", price: 139, oldPrice: 160, img: "https://shopsuki.ph/cdn/shop/files/1234615023973_800x.jpg?v=1703756100", sale: false, ship: false, rating: 4.5, sold: "3k", 
+                desc: {
+                    en: "Special cut pork cracklings.",
+                    tl: "Espesyal na tabas ng chicharon.",
+                    cn: "特切猪肉脆皮。",
+                    ru: "Специальная нарезка свиных шкварок."
+                }
+            },
+            { 
+                name: "Spicy Butcheron", town: "Santa Maria", price: 90, oldPrice: 120, img: "https://images.freshop.ncrcloud.com/1564405684704732971/3fd59b5b4d00b998fb0993f68eb5cff2_large.png", sale: true, ship: false, rating: 4.8, sold: "7.2k", 
+                desc: {
+                    en: "Deep-fried chicken craw (butse), spicy flavor.",
+                    tl: "Pritong butse ng manok, maanghang na lasa.",
+                    cn: "油炸鸡嗉子，香辣口味。",
+                    ru: "Жареный куриный зоб, острый вкус."
+                }
+            },
+            { 
+                name: "Mushroom Chips", town: "Santa Maria", price: 75, oldPrice: 100, img: "https://rootscollective.ph/cdn/shop/files/2_84f1568f-1f37-4e8f-8bea-670ce98668b4.png?v=1717398359&width=900", sale: false, ship: false, rating: 4.7, sold: "1.5k", 
+                desc: {
+                    en: "Healthy crispy oyster mushroom chips.",
+                    tl: "Masustansyang chips na gawa sa oyster mushroom.",
+                    cn: "健康的脆平菇片。",
+                    ru: "Полезные хрустящие чипсы из вешенок."
+                }
+            },
+
+            // SAN MIGUEL
+            { 
+                name: "Pure Carabao Pastillas", town: "San Miguel", price: 113, oldPrice: 140, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRud2mJ-RF0_3QmnHWNQI1yt90aedP-NQOJaA&s", sale: true, ship: false, rating: 5.0, sold: "15k", 
+                desc: {
+                    en: "The original soft milk candy made from fresh milk.",
+                    tl: "Ang orihinal na pastillas na gawa sa sariwang gatas.",
+                    cn: "用鲜奶制成的原味软奶糖。",
+                    ru: "Оригинальные мягкие молочные конфеты из свежего молока."
+                }
+            },
+            { 
+                name: "Toasted Pastillas", town: "San Miguel", price: 95, oldPrice: 120, img: "https://tasteandsee.com.ph/cdn/shop/products/IMG_1011_1200x1200.jpg?v=1675434191", sale: false, ship: false, rating: 4.8, sold: "9k", 
+                desc: {
+                    en: "Caramelized milky treat with a crunchy exterior.",
+                    tl: "Karameladong pastillas na may malutong na labas.",
+                    cn: "焦糖牛奶零食，外皮酥脆。",
+                    ru: "Карамелизированное молочное лакомство с хрустящей корочкой."
+                }
+            },
+            { 
+                name: "Biscocho Original", town: "San Miguel", price: 70, oldPrice: 90, img: "https://biscochohaus.com/wp-content/uploads/2019/11/DSCF6771.jpg", sale: false, ship: false, rating: 4.6, sold: "4.1k", 
+                desc: {
+                    en: "Twice-baked buttered bread topped with sugar.",
+                    tl: "Tinapay na niluto nang dalawang beses, may asukal at mantikilya.",
+                    cn: "二次烘烤的黄油面包，上面撒有糖。",
+                    ru: "Дважды испеченный хлеб с маслом, посыпанный сахаром."
+                }
+            },
+            { 
+                name: "Carabao Milk Jumbo", town: "San Miguel", price: 249, oldPrice: 300, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBl_VEfWYH55OsebdCKMiRsn2EHCZKm88YVA&s", sale: true, ship: true, rating: 4.9, sold: "3.3k", 
+                desc: {
+                    en: "1 Liter fresh and creamy carabao milk.",
+                    tl: "Isang litrong sariwa at creamy na gatas ng kalabaw.",
+                    cn: "1 升新鲜浓郁的水牛奶。",
+                    ru: "1 литр свежего и сливочного молока карабао."
+                }
+            },
+            { 
+                name: "Yema Pastillas", town: "San Miguel", price: 160, oldPrice: 200, img: "https://www.rappler.com/tachyon/2022/10/yema-pastillas.jpg", sale: false, ship: false, rating: 4.8, sold: "2.8k", 
+                desc: {
+                    en: "Custard-filled milk candies.",
+                    tl: "Pastillas na may palamang yema.",
+                    cn: "夹心蛋奶软糖。",
+                    ru: "Молочные конфеты с заварным кремом."
+                }
+            },
+
+            // BOCAUE
+            { 
+                name: "Sawa Firecrackers (1k)", town: "Bocaue", price: 1500, oldPrice: 1800, img: "https://aljens-dragon-fireworks.myshopify.com/cdn/shop/files/Messenger-creation_06F8F4DE-6B17-472E-86C4-505C5B872D4D.jpg?v=1735299593", sale: true, ship: false, rating: 4.7, sold: "500", 
+                desc: {
+                    en: "Traditional Judas belt firecracker chain.",
+                    tl: "Tradisyonal na sinturon ni Hudas na paputok.",
+                    cn: "传统的犹大带鞭炮链。",
+                    ru: "Традиционная цепочка петард."
+                }
+            },
+            { 
+                name: "Kwitis (100 sticks)", town: "Bocaue", price: 1200, oldPrice: 1500, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:GcS8Qd0QRXmUL_E8-6uPmosnRXu5TysY1iCDKQ&s", sale: false, ship: false, rating: 4.8, sold: "900", 
+                desc: {
+                    en: "Sky rocket fireworks for celebrations.",
+                    tl: "Kwitis na paputok para sa selebrasyon.",
+                    cn: "用于庆祝的天空火箭烟花。",
+                    ru: "Ракеты для праздничного салюта."
+                }
+            },
+            { 
+                name: "Aerial Fireworks (16s)", town: "Bocaue", price: 500, oldPrice: 750, img: "https://aljens-dragon-fireworks.myshopify.com/cdn/shop/products/Leiramorethan7_910334e4-9cc2-4a99-9ef4-6617fd479b70.jpg?v=1639975838", sale: true, ship: false, rating: 4.9, sold: "650", 
+                desc: {
+                    en: "16-shot multi-color aerial display.",
+                    tl: "16-shot na makulay na paputok sa himpapawid.",
+                    cn: "16 发多色空中烟花表演。",
+                    ru: "16-зарядный разноцветный воздушный фейерверк."
+                }
+            },
+            { 
+                name: "Leather Wallet", town: "Bocaue", price: 200, oldPrice: 400, img: "https://craftandglory.in/cdn/shop/products/DSC07927_1.jpg?v=1660802328&width=1946", sale: true, ship: false, rating: 4.5, sold: "1.2k", 
+                desc: {
+                    en: "Minimalist bifold wallet.",
+                    tl: "Simpleng bifold na pitaka.",
+                    cn: "极简主义双折钱包。",
+                    ru: "Минималистичный двойной кошелек."
+                }
+            },
+
+            // PANDI
+            { 
+                name: "Modern Barong Tagalog", town: "Pandi", price: 660, oldPrice: 900, img: "https://barongtagalog.com/cdn/shop/products/cream_barong_tagalog_chinese_collar_FRONT.jpg?v=1674634080", sale: true, ship: true, rating: 4.8, sold: "320", 
+                desc: {
+                    en: "Machine embroidered organza Barong.",
+                    tl: "Machine embroidered na Barong mula sa organza.",
+                    cn: "机器刺绣欧根纱巴隆。",
+                    ru: "Баронг из органзы с машинной вышивкой."
+                }
+            },
+            { 
+                name: "Filipiniana Gown", town: "Pandi", price: 1200, oldPrice: 2000, img: "https://i.pinimg.com/originals/dc/4e/92/dc4e9286f8e44ff47b19b296c038ad24.jpg", sale: true, ship: true, rating: 4.9, sold: "150", 
+                desc: {
+                    en: "Elegant traditional gown for formal events.",
+                    tl: "Eleganteng tradisyonal na bestida para sa okasyon.",
+                    cn: "适合正式场合的优雅传统礼服。",
+                    ru: "Элегантное традиционное платье для торжественных мероприятий."
+                }
+            },
+            { 
+                name: "Embroidered Hanky", town: "Pandi", price: 50, oldPrice: 80, img: "https://i.pinimg.com/236x/f6/c9/ab/f6c9ab8b826e9d22a94c7c708ad94f26.jpg", sale: false, ship: false, rating: 4.6, sold: "5k", 
+                desc: {
+                    en: "Cotton handkerchief with floral embroidery.",
+                    tl: "Panyong bulak na may burdang bulaklak.",
+                    cn: "带有花卉刺绣的棉质手帕。",
+                    ru: "Хлопковый носовой платок с цветочной вышивкой."
+                }
+            },
+
+            // CALUMPIT
+            { 
+                name: "Longganisang Calumpit", town: "Calumpit", price: 180, oldPrice: 220, img: "https://timplado.ph/cdn/shop/products/CalumpitIMG_3769-edited_1200x1200.jpg?v=1692588080", sale: true, ship: false, rating: 4.8, sold: "2.3k", 
+                desc: {
+                    en: "Known for its garlicky and salty flavor profile.",
+                    tl: "Kilala sa lasang bawang at maalat-alat na timpla.",
+                    cn: "以蒜味和咸味闻名。",
+                    ru: "Известна своим чесночным и соленым вкусом."
+                }
+            },
+            { 
+                name: "Clay Palayok", town: "Calumpit", price: 100, oldPrice: 200, img: "https://scontent.fcrk1-4.fna.fbcdn.net/v/t1.6435-9/118085443_1070417716694603_3548997503540244812_n.jpg?stp=dst-jpg_s720x720_tt6&_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_ohc=gHJeyyi0dy4Q7kNvwGy5v6E&_nc_oc=AdlKGUqbUwhCUSdmYsUHmuCV85XfRG5GxAWjcz_N_7j82mRGthB6G9hZA1IeKndAhFY&_nc_zt=23&_nc_ht=scontent.fcrk1-4.fna&_nc_gid=rzDXyafOTMycqLgkAs0kUg&oh=00_Aftn7e0YdzH_xezMHT7JXkNze8G6OKWevlbs6L8Rn8PK9g&oe=69ACBEE9", sale: false, ship: false, rating: 4.7, sold: "800", 
+                desc: {
+                    en: "Traditional earthenware pot for cooking.",
+                    tl: "Tradisyonal na palayok na luwad para sa pagluluto.",
+                    cn: "传统的陶土烹饪锅。",
+                    ru: "Традиционный глиняный горшок для приготовления пищи."
+                }
+            },
+
+            // BUSTOS
+            { 
+                name: "Minasa Cassava Cookies", town: "Bustos", price: 355, oldPrice: 400, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWZt_oWZt08q41F7DwNGx701c0_-W3dr6JXw&s", sale: false, ship: true, rating: 4.9, sold: "1.4k", 
+                desc: {
+                    en: "Crispy cookies made from cassava flour and coconut milk.",
+                    tl: "Malutong na cookies mula sa cassava flour at gata.",
+                    cn: "用木薯粉和椰奶制成的脆饼。",
+                    ru: "Хрустящее печенье из муки маниоки и кокосового молока."
+                }
+            },
+            { 
+                name: "Barquillos Local Blend", town: "Bustos", price: 125, oldPrice: 150, img: "https://hicaps.com.ph/wp-content/uploads/2025/06/1-6.jpg", sale: false, ship: false, rating: 4.5, sold: "2.1k", 
+                desc: {
+                    en: "Thin and crunchy rolled wafer biscuits.",
+                    tl: "Manipis at malutong na rolled wafer.",
+                    cn: "薄而脆的卷饼干。",
+                    ru: "Тонкое и хрустящее свернутое вафельное печенье."
+                }
+            },
+
+            // PAOMBONG
+            { 
+                name: "Purong Suka Paombong", town: "Paombong", price: 150, oldPrice: 250, img: "https://ph-test-11.slatic.net/p/4afaa303b9d616fa0e8a8d05ef7c07dc.jpg", sale: true, ship: false, rating: 5.0, sold: "6k", 
+                desc: {
+                    en: "Natural nipa palm vinegar, naturally fermented.",
+                    tl: "Natural na sukang sasa, natural na binuro.",
+                    cn: "天然尼帕棕榈醋，自然发酵。",
+                    ru: "Натуральный уксус из пальмы нипа, естественного брожения."
+                }
+            },
+            { 
+                name: "Spicy Nipa Vinegar", town: "Paombong", price: 110, oldPrice: 150, img: "https://www.gastronomiac.com/wp/wp-content/uploads/2021/05/Vinaigre-de-palme-Nipa.jpg", sale: false, ship: false, rating: 4.8, sold: "3.2k", 
+                desc: {
+                    en: "Spiced version with chili and garlic.",
+                    tl: "Maanghang na bersyon na may sili at bawang.",
+                    cn: "加了辣椒和大蒜的辛辣版。",
+                    ru: "Пряная версия с чили и чесноком."
+                }
+            },
+
+            // ANGAT
+            { 
+                name: "Hand-forged Bolo", town: "Angat", price: 600, oldPrice: 900, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSlWSscRz2tm1ICnO0jqnwtrKWD2d4U8giJw&s", sale: true, ship: true, rating: 4.9, sold: "400", 
+                desc: {
+                    en: "Heavy-duty steel machete for farming.",
+                    tl: "Matibay na itak na bakal para sa pagsasaka.",
+                    cn: "用于农业的重型钢砍刀。",
+                    ru: "Сверхмощное стальное мачете для сельского хозяйства."
+                }
+            },
+            { 
+                name: "Grace Espasol", town: "Angat", price: 100, oldPrice: 130, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLINUEBb333Z-uDaBjs_7lzq2fXyH3ofrZwA&s", sale: false, ship: false, rating: 4.6, sold: "1.8k", 
+                desc: {
+                    en: "Rice cake cylinders dusted with toasted flour.",
+                    tl: "Kakanin na binudburan ng tinostang harina.",
+                    cn: "撒有烤面粉的圆柱形米糕。",
+                    ru: "Рисовые пирожные, посыпанные поджаренной мукой."
+                }
+            },
+
+            // GUIGUINTO
+            { 
+                name: "Ornamental Plants", town: "Guiguinto", price: 150, oldPrice: 300, img: "https://transagra.com/wp-content/uploads/2021/06/variety-of-pretty-flowers-arranged-nicely-in-garden.jpg", sale: true, ship: false, rating: 4.7, sold: "2.5k", 
+                desc: {
+                    en: "Garden capital assorted potted plants.",
+                    tl: "Iba't ibang halaman mula sa Garden Capital.",
+                    cn: "花园之都的各种盆栽植物。",
+                    ru: "Разнообразные горшечные растения из садовой столицы."
+                }
+            },
+            { 
+                name: "Pastel De Leche", town: "Guiguinto", price: 165, oldPrice: 190, img: "https://images.aws.nestle.recipes/resized/3d656e26994db81816819555bd2bbae7_bak---01---tres-leches-cake-586_1080_850.jpg", sale: false, ship: false, rating: 4.8, sold: "1.1k", 
+                desc: {
+                    en: "Soft cake with milky custard filling.",
+                    tl: "Malambot na cake na may palamang gatas.",
+                    cn: "带有牛奶蛋羹馅的软蛋糕。",
+                    ru: "Мягкий торт с молочно-заварным кремом."
+                }
+            },
+
+            // HAGONOY
+            { 
+                name: "Fresh Alimango (kg)", town: "Hagonoy", price: 800, oldPrice: 1000, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2-D4T1NqrxZH-SzWh56dUiL1jC2udVCfqcQ&s", sale: true, ship: true, rating: 4.9, sold: "3.1k", 
+                desc: {
+                    en: "Giant mud crabs from Hagonoy river.",
+                    tl: "Malalaking alimango mula sa ilog ng Hagonoy.",
+                    cn: "来自哈戈诺伊河的巨型泥蟹。",
+                    ru: "Гигантские грязевые крабы из реки Хагоной."
+                }
+            },
+            { 
+                name: "Fresh Suahe (kg)", town: "Hagonoy", price: 450, oldPrice: 600, img: "https://pindotlang.com/cdn/shop/products/8ec5dc39-e367-467e-bbdf-7b311788060b_109c2eb2-fa28-42fe-95fa-510780690bcf.jpg?v=1650184207&width=1024", sale: false, ship: false, rating: 4.8, sold: "4.2k", 
+                desc: {
+                    en: "Live shrimp catch of the day.",
+                    tl: "Buhay na suahe, huli ngayong araw.",
+                    cn: "当天捕获的活虾。",
+                    ru: "Живые креветки, улов дня."
+                }
+            },
+
+            // DRT
+            { 
+                name: "Kapeng Tagalog (250g)", town: "Doña Remedios Trinidad", price: 250, oldPrice: 300, img: "https://down-ph.img.susercontent.com/file/ph-11134207-7r98o-lvj4f3gw0zf302", sale: true, ship: true, rating: 4.7, sold: "900", 
+                desc: {
+                    en: "Robusta beans grown in the highlands of DRT.",
+                    tl: "Robusta beans na tanim sa kabundukan ng DRT.",
+                    cn: "种植在 DRT 高地的罗布斯塔咖啡豆。",
+                    ru: "Зерна робусты, выращенные в высокогорьях DRT."
+                }
+            },
+            { 
+                name: "Pure Wild Honey", town: "Doña Remedios Trinidad", price: 350, oldPrice: 450, img: "https://ecowarriorph.com/wp-content/uploads/2022/09/hon.jpg", sale: false, ship: false, rating: 5.0, sold: "1.2k", 
+                desc: {
+                    en: "Uncultured honey from the mountains.",
+                    tl: "Ligaw na pulot-pukyutan mula sa bundok.",
+                    cn: "来自山区的野生蜂蜜。",
+                    ru: "Дикий мед с гор."
+                }
+            },
+
+            // NORZAGARAY
+            { 
+                name: "Roasted Cashew Nuts", town: "Norzagaray", price: 280, oldPrice: 350, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:GcSXBD5RAXp4XrXpLhAwqKpCgIp0N2paDGzb5g&s", sale: true, ship: false, rating: 4.8, sold: "2.1k", 
+                desc: {
+                    en: "Garlic roasted cashews.",
+                    tl: "Inihaw na kasuy na may bawang.",
+                    cn: "蒜香烤腰果。",
+                    ru: "Жареные орехи кешью с чесноком."
+                }
+            },
+            { 
+                name: "Crispy Pata", town: "Norzagaray", price: 690, oldPrice: 750, img: "https://panlasangpinoy.com/wp-content/uploads/2011/02/Crispy-Pata-Recipe.jpg", sale: false, ship: false, rating: 4.9, sold: "600", 
+                desc: {
+                    en: "Famous deep-fried pork knuckle.",
+                    tl: "Sikat na pritong pata ng baboy.",
+                    cn: "著名的炸猪蹄。",
+                    ru: "Знаменитая жареная свиная рулька."
+                }
+            },
+
+            // OBANDO
+            { 
+                name: "Pinipig de Leche", town: "Obando", price: 150, oldPrice: 200, img: "https://i.ytimg.com/vi/p1FIaPA_kb8/maxresdefault.jpg", sale: false, ship: false, rating: 4.7, sold: "1.5k", 
+                desc: {
+                    en: "Pounded young rice grains in milk.",
+                    tl: "Pinipig na binababad sa gatas.",
+                    cn: "牛奶浸泡的捣碎嫩米粒。",
+                    ru: "Толченые зерна молодого риса в молоке."
+                }
+            },
+            { 
+                name: "Atsarang Dampalit", town: "Obando", price: 110, oldPrice: 140, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLzZoSiLyaaZaV3K8LysP0GP9uc-znrZGq4g&s", sale: false, ship: false, rating: 4.6, sold: "800", 
+                desc: {
+                    en: "Pickled sea purslane, rare delicacy.",
+                    tl: "Inatsarang dampalit, pambihirang delikasiya.",
+                    cn: "腌制海马齿苋，稀有美味。",
+                    ru: "Маринованный морской портулак, редкий деликатес."
+                }
+            },
+
+            // SAN ILDEFONSO
+            { 
+                name: "Buntal Bag", town: "San Ildefonso", price: 800, oldPrice: 1200, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaAjOoR56UkHb2599k0sxxz41UmgT5cuOh9A&s", sale: true, ship: true, rating: 4.8, sold: "350", 
+                desc: {
+                    en: "Handwoven fiber fashion bag.",
+                    tl: "Gawang-kamay na bag mula sa hibla.",
+                    cn: "手工编织纤维时尚包。",
+                    ru: "Модная сумка из волокна ручной работы."
+                }
+            },
+            
+            // SAN RAFAEL
+            { 
+                name: "Salted Egg Mushroom", town: "San Rafael", price: 85, oldPrice: 110, img: "https://www.unileverfoodsolutions.com.ph/dam/global-ufs/mcos/SEA/calcmenu/recipes/PH-recipes/appetisers/crispy-salted-egg-oyster-and-enoki-mushrooms/crispy-salted-egg-oyster-and-enoki-mushrooms-main.jpg", sale: false, ship: false, rating: 4.7, sold: "2.9k", 
+                desc: {
+                    en: "Crispy mushrooms coated in salted egg powder.",
+                    tl: "Malutong na mushroom na may salted egg.",
+                    cn: "裹有咸蛋粉的脆蘑菇。",
+                    ru: "Хрустящие грибы в порошке из соленых яиц."
+                }
+            },
+
+            // BULAKAN
+            { 
+                name: "Puni Art Souvenir", town: "Bulakan", price: 150, oldPrice: 300, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc0AUD_x1wyeZe9iGfLdy6PZFWF9Z9ZU81Pw&s", sale: true, ship: false, rating: 4.9, sold: "450", 
+                desc: {
+                    en: "Coconut leaf weaving art piece.",
+                    tl: "Sining mula sa paghabi ng dahon ng niyog.",
+                    cn: "椰叶编织艺术品。",
+                    ru: "Произведение искусства плетения из кокосовых листьев."
+                }
+            },
+            { 
+                name: "Gurgurya Biscuit", town: "Bulakan", price: 120, oldPrice: 150, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV0arQUK4TMa_SrEAmEedt6qUrOFOlBkELmA&s", sale: false, ship: false, rating: 4.6, sold: "1.8k", 
+                desc: {
+                    en: "Shell-shaped crunchy fried cookies.",
+                    tl: "Hugis-kabibe na malutong na biskwit.",
+                    cn: "贝壳状脆炸饼干。",
+                    ru: "Хрустящее жареное печенье в форме ракушки."
+                }
+            },
+
+            // BALAGTAS
+            { 
+                name: "Rattan Chair", town: "Balagtas", price: 2500, oldPrice: 3500, img: "https://www.ikea.com/ph/en/images/products/fryksas-chair-with-cushion-rattan-risane-natural__1290100_pe934519_s5.jpg", sale: true, ship: true, rating: 4.8, sold: "150", 
+                desc: {
+                    en: "Classic woven furniture.",
+                    tl: "Klasikong hinabing kasangkapan.",
+                    cn: "经典编织家具。",
+                    ru: "Классическая плетеная мебель."
+                }
+            },
+
+            // PLARIDEL
+            { 
+                name: "Spanish Bread (Pack)", town: "Plaridel", price: 85, oldPrice: 100, img: "https://www.snrshopping.com/upload/product/S-R-Spanish-Bread-11pcs-8537/SR%20Spanish%20Bread%2011pcs-dhxLKILuUm.jpg", sale: false, ship: false, rating: 4.7, sold: "3.5k", 
+                desc: {
+                    en: "Sweet buttery filling inside soft bread rolls.",
+                    tl: "Matamis na palaman sa loob ng malambot na tinapay.",
+                    cn: "软面包卷内的甜黄油馅。",
+                    ru: "Сладкая масляная начинка внутри мягких булочек."
+                }
+            },
+
+            // PULILAN
+            { 
+                name: "Animal Planter Pot", town: "Pulilan", price: 250, oldPrice: 400, img: "https://thepinocollection.com/cdn/shop/files/pulilan-26.jpg?v=1741930304&width=533", sale: true, ship: false, rating: 4.8, sold: "600", 
+                desc: {
+                    en: "Carabao-shaped clay pot for gardens.",
+                    tl: "Pasong luwad na hugis kalabaw para sa hardin.",
+                    cn: "花园用的水牛形状陶罐。",
+                    ru: "Глиняный горшок в форме карабао для сада."
+                }
+            }
+        ];
+
+        function showPage(num) {
+            const p1 = document.getElementById('webpage-1');
+            const p2 = document.getElementById('webpage-2');
+            
+            p1.style.display = 'none';
+            p2.style.display = 'none';
+            p1.classList.remove('page-animate');
+            p2.classList.remove('page-animate');
+
+            const target = num === 1 ? p1 : p2;
+            target.style.display = 'block';
+            
+            setTimeout(() => {
+                target.classList.add('page-animate');
+            }, 10);
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function initUI() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+
+            const savedLang = localStorage.getItem('lang') || 'en';
+            currentLang = savedLang;
+            document.getElementById('lang-switcher').value = savedLang;
+            updatePageLanguage();
+
+            const mGrid = document.getElementById('municipality-grid');
+            const sCats = document.getElementById('sidebar-cats');
+            const allLocations = [...cities, ...towns];
+            
+            mGrid.innerHTML = '';
+            sCats.innerHTML = `<li onclick="filterShop('all')"><strong data-translate="show_all">Show All</strong></li>`;
+
+            // Updated card generation for municipalities (NEW STYLE)
+            towns.forEach(t => {
+                let indKey = 'ind_native';
+                // Using a different seed for picsum to get varied images per town temporarily
+                const randomImgStr = t.replace(/\s/g, '').toLowerCase();
+
+                mGrid.innerHTML += `
+                <div class="town-card muni-card" onclick="filterShop('${t}')">
+                    <div class="muni-image-container" style="background-image: url('https://picsum.photos/seed/${randomImgStr}bulacan/400/500');"></div>
+                    <div class="muni-overlay"></div>
+                    <div class="muni-content">
+                        <h3>${t.toUpperCase()}</h3>
+                        <div>
+                            <span class="label" data-translate="card_ind">Industry</span>
+                        </div>
+                        <span class="muni-product-text" data-translate="${indKey}">Native Product</span>
+                        <button class="muni-btn">Explore Now</button>
+                    </div>
+                </div>`;
+            });
+
+            allLocations.forEach(loc => {
+                sCats.innerHTML += `<li onclick="filterShop('${loc}')">${loc}</li>`;
+            });
+            
+            updatePageLanguage();
+            filterShop('all'); 
+            showPage(1);
+            selectPayment('GCASH');
+        }
+
+        function formatPrice(amountInPhp) {
+            if (currentLang === 'en') {
+                const usdRate = 0.018; 
+                const usdAmount = amountInPhp * usdRate;
+                
+                const phpStr = amountInPhp.toLocaleString(undefined, { maximumFractionDigits: 2 });
+                const usdStr = usdAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                
+                return `₱${phpStr} ($${usdStr})`;
+            }
+
+            const config = currencyConfig[currentLang] || currencyConfig.en;
+            const converted = amountInPhp * config.rate;
+            const formattedNum = converted.toLocaleString(undefined, {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 2
+            });
+            return `${config.symbol}${formattedNum}`;
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            updatePageLanguage();
+            updateCartUI(); 
+        }
+
+        function updatePageLanguage() {
+            const t = translations[currentLang];
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                if(t[key]) el.innerText = t[key];
+            });
+
+            document.querySelectorAll('[data-placeholder-key]').forEach(el => {
+                const key = el.getAttribute('data-placeholder-key');
+                if(t[key]) el.placeholder = t[key];
+            });
+
+            if(window.lastFilter) {
+                filterShop(window.lastFilter);
+            } else {
+                filterShop('all');
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const newTheme = current === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const btn = document.getElementById('theme-btn');
+            btn.innerHTML = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        function handleSearch(event) {
+            if (event.key === 'Enter') {
+                const query = event.target.value.toLowerCase();
+                showPage(2);
+                const list = document.getElementById('product-list');
+                const title = document.getElementById('shop-title');
+                list.innerHTML = '';
+                title.innerText = `Search results for: "${event.target.value}"`;
+
+                const filtered = products.filter(p => 
+                    p.name.toLowerCase().includes(query) || 
+                    p.town.toLowerCase().includes(query)
+                );
+
+                renderProducts(filtered);
+            }
+        }
+
+        window.lastFilter = 'all';
+
+        function filterShop(townName) {
+            window.lastFilter = townName;
+            showPage(2);
+            const list = document.getElementById('product-list');
+            const title = document.getElementById('shop-title');
+            list.innerHTML = '';
+            
+            if(townName === 'all') {
+                title.innerText = translations[currentLang]['shop_main_title'];
+            } else {
+                title.innerText = `${townName} Collection`;
+            }
+            
+            const filtered = townName === 'all' ? products : products.filter(p => p.town.toUpperCase() === townName.toUpperCase());
+            renderProducts(filtered);
+        }
+
+        function getStars(rating) {
+            return '★'.repeat(Math.floor(rating)) + (rating % 1 !== 0 ? '½' : '');
+        }
+
+        function renderProducts(filtered) {
+            const list = document.getElementById('product-list');
+            const t = translations[currentLang];
+
+            if(filtered.length === 0) {
+                list.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 50px;">No products found for this location yet.</p>`;
+                return;
+            }
+
+            filtered.forEach((p) => {
+                const description = p.desc[currentLang] || p.desc['en'];
+                const shipText = p.ship ? t['shipping'] : '';
+
+                list.innerHTML += `
+                    <div class="product-card">
+                        ${p.sale ? '<div style="position:absolute; top:10px; right:10px; background:#e74c3c; color:white; padding:4px 10px; font-size:0.7rem; border-radius:5px; font-weight:bold; z-index:2;">SALE</div>' : ''}
+                        <div class="product-img"><img src="${p.img}" alt="${p.name}"></div>
+                        <span class="label">${p.town}</span>
+                        <h4 style="margin: 5px 0;">${p.name}</h4>
+                        
+                        <div class="product-content-wrapper">
+                            <div class="product-meta">
+                                <span class="stars">${getStars(p.rating)}</span>
+                                <span class="sold-count">(${p.sold} ${t.sold})</span>
+                            </div>
+                            <p class="product-desc">${description}</p>
+
+                            <div style="margin-bottom:10px;">
+                                <span style="text-decoration:line-through; opacity:0.6; font-size:0.9rem; margin-right:8px;">${formatPrice(p.oldPrice)}</span>
+                                <span class="product-price">${formatPrice(p.price)}</span>
+                            </div>
+                            <span style="color:#27ae60; font-size:0.75rem; font-weight:bold; margin-bottom:15px; display:block; min-height:1rem;">${shipText}</span>
+                        </div>
+                        <button class="btn-main" onclick="addToCart('${p.name}', ${p.price}, '${p.img}', event)">${t.btn_add}</button>
+                    </div>`;
+            });
+        }
+
+        let cart = [];
+        let currentPayment = 'GCASH';
+        let currentTotal = 0;
+
+        function addToCart(name, price, img, event) {
+            const existingItem = cart.find(item => item.name === name);
+            if(existingItem) {
+                existingItem.qty++;
+            } else {
+                cart.push({name, price, img, qty: 1});
+            }
+
+            updateCartUI();
+            
+            const toast = document.getElementById('toast');
+            toast.innerText = currentLang === 'tl' ? "Idinagdag sa Cart! 🌿" : "Added to Cart! 🌿";
+            toast.style.display = 'block';
+            toast.style.animation = 'none';
+            toast.offsetHeight; 
+            toast.style.animation = 'slideUpToast 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            setTimeout(() => toast.style.display = 'none', 2000);
+
+            if(event) {
+                const dot = document.createElement('div');
+                dot.className = 'flying-dot';
+                document.body.appendChild(dot);
+                
+                const startRect = event.target.getBoundingClientRect();
+                const cartBtn = document.getElementById('cart-trigger');
+                const endRect = cartBtn.getBoundingClientRect();
+
+                dot.style.left = (startRect.left + startRect.width / 2) + 'px';
+                dot.style.top = (startRect.top + startRect.height / 2) + 'px';
+                
+                requestAnimationFrame(() => {
+                    dot.style.left = (endRect.left + endRect.width / 2) + 'px';
+                    dot.style.top = (endRect.top + endRect.height / 2) + 'px';
+                    dot.style.transform = 'scale(0.1)';
+                });
+
+                setTimeout(() => {
+                    dot.remove();
+                    cartBtn.classList.remove('cart-pop-active');
+                    void cartBtn.offsetWidth; 
+                    cartBtn.classList.add('cart-pop-active');
+                }, 600);
+            }
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+            const t = translations[currentLang];
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-count').innerText = totalItems;
+            
+            currentTotal = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:40px; opacity:0.6;">
+                    <div style="font-size:3rem; margin-bottom:10px;">🧺</div>
+                    <p>${t.cart_empty}</p>
+                </div>`;
+            } else {
+                container.innerHTML = cart.map((item, index) => {
+                    currentTotal += item.price * item.qty;
+                    return `
+                    <div class="cart-item-card" id="cart-item-${index}">
+                        <img src="${item.img}" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <span class="cart-item-name">${item.name}</span>
+                            <span class="cart-item-price">${formatPrice(item.price)}</span>
+                        </div>
+                        <div class="qty-controls">
+                            <span class="qty-btn" onclick="changeQty(${index}, -1)">−</span>
+                            <span style="font-weight:bold; font-size:0.9rem;">${item.qty}</span>
+                            <span class="qty-btn" onclick="changeQty(${index}, 1)">+</span>
+                        </div>
+                        <div class="remove-btn" onclick="animateRemove(${index})">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+            
+            const formattedTotal = formatPrice(currentTotal);
+            subtotalEl.innerText = formattedTotal;
+            totalEl.innerText = formattedTotal;
+            
+            document.getElementById('pay-amount-display').innerText = formattedTotal;
+        }
+
+        function changeQty(index, delta) {
+            if(cart[index].qty + delta > 0) {
+                cart[index].qty += delta;
+                updateCartUI();
+            } else {
+                animateRemove(index);
+            }
+        }
+
+        function animateRemove(index) {
+            const itemEl = document.getElementById(`cart-item-${index}`);
+            if(itemEl) {
+                itemEl.classList.add('removing');
+                setTimeout(() => {
+                    cart.splice(index, 1);
+                    updateCartUI();
+                }, 300);
+            }
+        }
+
+        function toggleCartDrawer() {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            const chatContainer = document.getElementById('ai-chat-container');
+            
+            if(drawer.classList.contains('open')) {
+                drawer.classList.remove('open');
+                overlay.classList.remove('open');
+                setTimeout(() => { overlay.style.display = 'none'; }, 300);
+                chatContainer.style.display = 'flex';
+                setTimeout(() => { hidePaymentInterface(); }, 300);
+            } else {
+                overlay.style.display = 'block';
+                setTimeout(() => {
+                    overlay.classList.add('open');
+                    drawer.classList.add('open');
+                }, 10);
+                chatContainer.style.display = 'none';
+            }
+        }
+
+        function showPaymentInterface() {
+            if(cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+            document.getElementById('cart-main-view').classList.add('view-hidden');
+            document.getElementById('payment-view').classList.remove('view-hidden');
+            selectPayment(currentPayment);
+        }
+
+        function hidePaymentInterface() {
+            document.getElementById('cart-main-view').classList.remove('view-hidden');
+            document.getElementById('payment-view').classList.add('view-hidden');
+        }
+
+        function selectPayment(method) {
+            currentPayment = method;
+            const opts = document.querySelectorAll('.pay-opt');
+            opts.forEach(el => {
+                el.classList.remove('active');
+                if(el.innerText.trim() === method) el.classList.add('active');
+            });
+
+            const form = document.getElementById('digital-payment-form');
+            const title = document.getElementById('payment-form-title');
+
+            if(method === 'CASH') {
+                form.style.display = 'none';
+            } else {
+                form.style.display = 'flex';
+                title.innerText = method === 'GCASH' ? 'GCash Account Details' : 'PayPal Account Details';
+            }
+        }
+
+        function processCheckout() {
+            if(cart.length === 0) return;
+
+            if(currentPayment !== 'CASH') {
+                const name = document.getElementById('acc-name').value;
+                const num = document.getElementById('acc-number').value;
+                if(!name || !num) {
+                    alert("Please fill in your payment details to proceed.");
+                    return;
+                }
+            }
+
+            toggleCartDrawer();
+            document.getElementById('success-overlay').style.display = 'flex';
+            cart = [];
+            document.getElementById('acc-name').value = '';
+            document.getElementById('acc-number').value = '';
+            updateCartUI();
+        }
+
+        function closeSuccess() {
+            document.getElementById('success-overlay').style.display = 'none';
+            showPage(1);
+        }
+
+        const GROQ_API_KEY = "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"; 
+
+        function toggleChat() {
+            const chatWin = document.getElementById('chat-window');
+            chatWin.style.display = (chatWin.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        async function sendToAI() {
+            const inputField = document.getElementById('user-msg');
+            const message = inputField.value.trim();
+            if (!message) return;
+
+            appendMessage(message, 'user');
+            inputField.value = '';
+            document.getElementById('typing').style.display = 'block';
+
+            try {
+                const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${GROQ_API_KEY}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        model: "llama-3.3-70b-versatile",
+                        messages: [
+                            { 
+                                role: "system", 
+                                content: `You are a helpful assistant for BulaCart. Current language is ${currentLang}. Respond in this language.` 
+                            },
+                            { role: "user", content: message }
+                        ]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.choices && data.choices[0].message) {
+                    const aiText = data.choices[0].message.content;
+                    appendMessage(aiText, 'bot');
+                } else {
+                    throw new Error("Invalid response from Groq");
+                }
+
+            } catch (error) {
+                console.error("Groq Error:", error);
+                appendMessage("connection error, pardon me, can you retype what you just send?", 'bot');
+            } finally {
+                document.getElementById('typing').style.display = 'none';
+            }
+        }
+
+        function appendMessage(text, sender) {
+            const container = document.getElementById('chat-messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `msg ${sender}`;
+            msgDiv.innerText = text;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        window.onload = initUI;
+    </script>
+</body>
+</html>
